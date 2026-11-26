@@ -4,6 +4,26 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   llm-agents = inputs.llm-agents.packages.${system};
   zen-browser = inputs.zen-browser.packages.${system};
+
+  # aroum/che: fork de yazi cuyo empaquetado nix está desactualizado
+  # (usa `cargo xtask`, que no existe, y espera bin/yazi en vez de bin/che).
+  cheInput = inputs.che.packages.${system};
+  # Su rust-overlay fijado trae rustc < 1.95 (sin if-let guards): usamos el del sistema.
+  che = (cheInput.yazi-unwrapped.override { inherit (pkgs) rustPlatform; }).overrideAttrs (old: {
+    pname = "che";
+    buildPhase = ""; # vacío => cargoBuildHook por defecto
+    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.makeWrapper ];
+    env = old.env // { CHE_GEN_COMPLETIONS = "1"; };
+    postInstall = ''
+      installShellCompletion --cmd che \
+        --bash ./yazi-boot/completions/che.bash \
+        --fish ./yazi-boot/completions/che.fish \
+        --zsh  ./yazi-boot/completions/_che
+      install -Dm644 assets/che.desktop -t $out/share/applications
+      wrapProgram $out/bin/che \
+        --prefix PATH : ${pkgs.lib.makeBinPath cheInput.yazi.passthru.runtimePaths}
+    '';
+  });
 in
 {
   imports = [
@@ -59,6 +79,10 @@ in
     alsa.enable = true;
   };
 
+  programs.yazi = {
+    enable = true;
+  };
+
   security.rtkit.enable = true;
   services.upower.enable = true;
 
@@ -98,6 +122,7 @@ in
     parted
     qemu
     telegram-desktop
+    che
   ];
 
   fonts.enableDefaultPackages = true;

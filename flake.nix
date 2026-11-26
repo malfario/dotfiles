@@ -18,6 +18,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    che.url = "github:aroum/che";
   };
 
   outputs = { self, nixpkgs, home-manager, ... } @ inputs:
