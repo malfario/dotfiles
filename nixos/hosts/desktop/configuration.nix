@@ -12,6 +12,7 @@
     ../../modules/vendor-reset.nix
     ../../modules/hermes.nix
     ../../modules/tailscale.nix
+    ../../modules/roon-server.nix
   ];
 
   # Localización
