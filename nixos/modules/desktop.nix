@@ -88,6 +88,16 @@ in
     tuios
     llm-agents.claude-code
     jujutsu
+    git
+    vim
+    helix
+    wget
+    curl
+    pciutils
+    usbutils
+    parted
+    qemu
+    telegram-desktop
   ];
 
   fonts.enableDefaultPackages = true;

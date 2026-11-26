@@ -46,20 +46,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # Herramientas iniciales
-  environment.systemPackages = with pkgs; [
-    git
-    vim
-    helix
-    wget
-    curl
-    pciutils
-    usbutils
-    parted
-    qemu
-    telegram-desktop
-  ];
-
   # Env vars
   environment.variables = {
     EDITOR = "hx";
