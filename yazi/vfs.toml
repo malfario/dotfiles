@@ -1,0 +1,4 @@
+[sftp.nixos]
+host = "nixos"
+user = "rleblic"
+port = 22
