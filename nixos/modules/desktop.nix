@@ -13,6 +13,8 @@ let
     pname = "che";
     buildPhase = ""; # vacío => cargoBuildHook por defecto
     nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.makeWrapper ];
+    # El test package::git::tests::test_materialize_git_and_legacy_symlinks invoca `git`.
+    nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ pkgs.git ];
     env = old.env // { CHE_GEN_COMPLETIONS = "1"; };
     postInstall = ''
       installShellCompletion --cmd che \

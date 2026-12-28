@@ -41,11 +41,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795278352,
-        "narHash": "sha256-PcZB/fbQSjegeSW4OEp8j/uZubcpCPfxc3BrxrY6c4w=",
+        "lastModified": 1797178480,
+        "narHash": "sha256-zsR+/CsDB3V07VstRtsh/hlPOv699+eGpnlSs1qjqw8=",
         "owner": "aroum",
         "repo": "che",
-        "rev": "3b6ea75ce1644a9dccc729f2955b4aadb7017b62",
+        "rev": "caecfaa6d534763b7bc6b34a1b14d3e814e678e0",
         "type": "github"
       },
       "original": {
